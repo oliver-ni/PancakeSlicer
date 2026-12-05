@@ -23,7 +23,7 @@ export function editSetup(printer: string, change: (record: PrinterRecord) => Pr
 }
 
 export function reportedUnits(trays: readonly Tray[], nozzles: number): FeedUnit[] {
-  const ids = [...new Set(trays.filter((t) => t.kind !== 'external' && t.id !== 254 && t.id !== 255).map((t) => t.ams))].sort((a, b) => a - b);
+  const ids = [...new Set(trays.filter((t) => t.kind !== 'external' && t.kind !== 'ams-ht' && t.id !== 254 && t.id !== 255).map((t) => t.ams))].sort((a, b) => a - b);
   return Array.from({ length: ids.length ? ids[ids.length - 1] + 1 : 0 }, (_, u): FeedUnit => ({ nozzle: nozzles > 1 ? trays.find((t) => t.ams === u)?.extruder ?? 0 : 0 }));
 }
 
